@@ -1,0 +1,11 @@
+
+> pocket-public-rpc-toolkit@0.1.0 verify
+> npm run build && node dist/cli.js
+
+
+> pocket-public-rpc-toolkit@0.1.0 build
+> tsc -p tsconfig.json
+
+base: PASS | chainId=8453 expected=8453 | latency=2490ms | block=71117126 | age=2s | endpoint=https://base.api.pocket.network
+polygon: PASS | chainId=137 expected=137 | latency=3066ms | block=99138853 | age=2s | endpoint=https://poly.api.pocket.network
+ethereum: PASS | chainId=1 expected=1 | latency=3451ms | block=26642029 | age=8s | endpoint=https://eth.api.pocket.network
