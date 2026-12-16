@@ -1,0 +1,24 @@
+
+> pocket-public-rpc-toolkit@0.1.0 test:live
+> npm run build && LIVE_RPC_TEST=1 node --test test/live.test.js
+
+
+> pocket-public-rpc-toolkit@0.1.0 build
+> tsc -p tsconfig.json
+
+TAP version 13
+# Subtest: Pocket Ethereum public RPC is live
+ok 1 - Pocket Ethereum public RPC is live
+  ---
+  duration_ms: 3822.722228
+  type: 'test'
+  ...
+1..1
+# tests 1
+# suites 0
+# pass 1
+# fail 0
+# cancelled 0
+# skipped 0
+# todo 0
+# duration_ms 4065.60318
