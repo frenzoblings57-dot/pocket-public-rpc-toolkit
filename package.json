@@ -1,0 +1,26 @@
+{
+  "name": "pocket-public-rpc-toolkit",
+  "version": "0.1.0",
+  "description": "A reusable TypeScript client for Pocket's public JSON-RPC endpoints on Ethereum, Base, and Polygon.",
+  "type": "module",
+  "bin": {
+    "pocket-rpc-verify": "./dist/cli.js"
+  },
+  "exports": {
+    ".": "./dist/index.js"
+  },
+  "files": ["dist", "README.md", "LICENSE"],
+  "scripts": {
+    "build": "tsc -p tsconfig.json",
+    "test": "npm run build && node --test test/**/*.test.js",
+    "test:live": "npm run build && LIVE_RPC_TEST=1 node --test test/live.test.js",
+    "verify": "npm run build && node dist/cli.js",
+    "demo": "npm run build && node dist/demo.js"
+  },
+  "engines": { "node": ">=20" },
+  "devDependencies": {
+    "@types/node": "^22.10.2",
+    "typescript": "^5.7.2"
+  },
+  "license": "MIT"
+}
