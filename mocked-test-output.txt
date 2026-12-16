@@ -1,0 +1,60 @@
+
+> pocket-public-rpc-toolkit@0.1.0 test
+> npm run build && node --test test/**/*.test.js
+
+
+> pocket-public-rpc-toolkit@0.1.0 build
+> tsc -p tsconfig.json
+
+TAP version 13
+# Subtest: reads chain id and block number with JSON-RPC
+ok 1 - reads chain id and block number with JSON-RPC
+  ---
+  duration_ms: 1.952092
+  type: 'test'
+  ...
+# Subtest: falls back to the next endpoint after retries are exhausted
+ok 2 - falls back to the next endpoint after retries are exhausted
+  ---
+  duration_ms: 101.067588
+  type: 'test'
+  ...
+# Subtest: throws a typed unavailable error when every endpoint fails
+ok 3 - throws a typed unavailable error when every endpoint fails
+  ---
+  duration_ms: 1.402889
+  type: 'test'
+  ...
+# Subtest: decodes ERC-20 metadata and creates balanceOf calls
+ok 4 - decodes ERC-20 metadata and creates balanceOf calls
+  ---
+  duration_ms: 2.830926
+  type: 'test'
+  ...
+# Subtest: Pocket ethereum public RPC is live
+ok 5 - Pocket ethereum public RPC is live # SKIP
+  ---
+  duration_ms: 1.233909
+  type: 'test'
+  ...
+# Subtest: Pocket base public RPC is live
+ok 6 - Pocket base public RPC is live # SKIP
+  ---
+  duration_ms: 0.188795
+  type: 'test'
+  ...
+# Subtest: Pocket polygon public RPC is live
+ok 7 - Pocket polygon public RPC is live # SKIP
+  ---
+  duration_ms: 0.144955
+  type: 'test'
+  ...
+1..7
+# tests 7
+# suites 0
+# pass 4
+# fail 0
+# cancelled 0
+# skipped 3
+# todo 0
+# duration_ms 205.542382

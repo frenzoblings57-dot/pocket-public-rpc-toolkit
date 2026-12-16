@@ -15,19 +15,21 @@ The project scope was preapproved in the Pocket ambassador Discord before implem
 
 The toolkit provides one typed client with a chain parameter for switching among Ethereum, Base, and Polygon. It supports standard read operations, ERC-20 reads, Transfer event logs, gas estimates, raw contract reads, retries, timeouts, and ordered endpoint fallback.
 
-## Screenshots
+## Working evidence screenshots
 
-The quest page states the 500 XP reward, the preapproval requirement, and the required proof. The public repository page shows the source tree, README, test files, and evidence files.
+These screenshots show the reproducible checks being run against the implementation. They are not screenshots of the quest reward page.
 
-![Pocket quest page showing the starter-kit requirements and 500 XP reward](evidence/quest-page.webp)
+![All three live Pocket public RPC tests passing](evidence/live-tests.png)
 
-![Public GitHub repository showing the toolkit source, tests, README, and evidence files](evidence/public-repository.webp)
+![Ethereum, Base, and Polygon verifier checks passing with chain IDs, latency, and fresh blocks](evidence/three-chain-verifier.png)
+
+![Mocked unit tests covering retries, fallback, and ERC-20 decoding](evidence/mocked-tests.png)
 
 ## How it works
 
 The client sends standard JSON-RPC POST requests to Pocket's public chain-specific endpoints. The caller selects a chain in the constructor, such as `new PocketRpcClient("base")`. Each request uses an abort timeout, retries transport failures, and then tries the next configured endpoint. Read helpers wrap common methods such as `eth_blockNumber`, `eth_getBalance`, `eth_getLogs`, and `eth_call`.
 
-The `pocket-rpc-verify` command calls `eth_chainId` and the latest block endpoint for each chain. It measures latency, checks the returned chain ID, and calculates block age from the block timestamp. The live test separately confirms that a real Pocket endpoint responds with the expected Ethereum chain ID.
+The `pocket-rpc-verify` command calls `eth_chainId` and the latest block endpoint for each chain. It measures latency, checks the returned chain ID, and calculates block age from the block timestamp. The live test confirms that real Pocket endpoints respond with the expected chain IDs for Ethereum, Base, and Polygon.
 
 ## Required proof
 
@@ -39,7 +41,7 @@ The `pocket-rpc-verify` command calls `eth_chainId` and the latest block endpoin
 - **Opt-in live test:** [test/live.test.js](https://github.com/frenzoblings57-dot/pocket-public-rpc-toolkit/blob/main/test/live.test.js)
 - **Live test result:** [live-test-output.txt](https://github.com/frenzoblings57-dot/pocket-public-rpc-toolkit/blob/main/live-test-output.txt)
 - **Three-chain verification result:** [verify-output.txt](https://github.com/frenzoblings57-dot/pocket-public-rpc-toolkit/blob/main/verify-output.txt)
-- **Quest and repository screenshots:** [evidence/](https://github.com/frenzoblings57-dot/pocket-public-rpc-toolkit/tree/main/evidence)
+- **Working evidence screenshots:** [evidence/](https://github.com/frenzoblings57-dot/pocket-public-rpc-toolkit/tree/main/evidence)
 - **Implementation write-up:** [WRITEUP.md](https://github.com/frenzoblings57-dot/pocket-public-rpc-toolkit/blob/main/WRITEUP.md)
 
 ## Reproduction
