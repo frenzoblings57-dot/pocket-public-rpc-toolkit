@@ -15,6 +15,20 @@ The project scope was preapproved in the Pocket ambassador Discord before implem
 
 The toolkit provides one typed client with a chain parameter for switching among Ethereum, Base, and Polygon. It supports standard read operations, ERC-20 reads, Transfer event logs, gas estimates, raw contract reads, retries, timeouts, and ordered endpoint fallback.
 
+## Screenshots
+
+The quest page states the 500 XP reward, the preapproval requirement, and the required proof. The public repository page shows the source tree, README, test files, and evidence files.
+
+![Pocket quest page showing the starter-kit requirements and 500 XP reward](evidence/quest-page.webp)
+
+![Public GitHub repository showing the toolkit source, tests, README, and evidence files](evidence/public-repository.webp)
+
+## How it works
+
+The client sends standard JSON-RPC POST requests to Pocket's public chain-specific endpoints. The caller selects a chain in the constructor, such as `new PocketRpcClient("base")`. Each request uses an abort timeout, retries transport failures, and then tries the next configured endpoint. Read helpers wrap common methods such as `eth_blockNumber`, `eth_getBalance`, `eth_getLogs`, and `eth_call`.
+
+The `pocket-rpc-verify` command calls `eth_chainId` and the latest block endpoint for each chain. It measures latency, checks the returned chain ID, and calculates block age from the block timestamp. The live test separately confirms that a real Pocket endpoint responds with the expected Ethereum chain ID.
+
 ## Required proof
 
 - **README and setup:** [README.md](https://github.com/frenzoblings57-dot/pocket-public-rpc-toolkit/blob/main/README.md)
@@ -25,6 +39,7 @@ The toolkit provides one typed client with a chain parameter for switching among
 - **Opt-in live test:** [test/live.test.js](https://github.com/frenzoblings57-dot/pocket-public-rpc-toolkit/blob/main/test/live.test.js)
 - **Live test result:** [live-test-output.txt](https://github.com/frenzoblings57-dot/pocket-public-rpc-toolkit/blob/main/live-test-output.txt)
 - **Three-chain verification result:** [verify-output.txt](https://github.com/frenzoblings57-dot/pocket-public-rpc-toolkit/blob/main/verify-output.txt)
+- **Quest and repository screenshots:** [evidence/](https://github.com/frenzoblings57-dot/pocket-public-rpc-toolkit/tree/main/evidence)
 - **Implementation write-up:** [WRITEUP.md](https://github.com/frenzoblings57-dot/pocket-public-rpc-toolkit/blob/main/WRITEUP.md)
 
 ## Reproduction
