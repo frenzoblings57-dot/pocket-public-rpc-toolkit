@@ -13,7 +13,7 @@ Every request has a timeout and bounded retries. Applications can provide ordere
 - `README.md` documents installation, API examples, endpoint sources, and fallback behavior.
 - `src/demo.ts` exercises blocks, balances, ERC-20 data, logs, gas estimates, and contract reads.
 - `test/client.test.js` uses mocked JSON-RPC responses for deterministic unit tests.
-- `test/live.test.js` is opt-in for a real Pocket endpoint.
+- `test/live.test.js` is opt-in and checks real Pocket endpoints for Ethereum, Base, and Polygon.
 - `.github/ci-template.yml` contains the Node 20 and Node 22 GitHub Actions job.
 
 ## Run it
@@ -25,7 +25,7 @@ npm run verify
 npm run test:live
 ```
 
-The live test is separate so ordinary CI does not depend on public endpoint availability.
+The live test is separate so ordinary CI does not depend on public endpoint availability. The captured run passed all three chains.
 
 ## Source
 

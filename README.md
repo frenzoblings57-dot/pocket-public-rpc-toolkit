@@ -109,7 +109,7 @@ This package is read-focused. It does not send transactions and never handles pr
 - Public repository: this project.
 - README: setup, API examples, endpoint sources, and fallback behavior.
 - Demo: `src/demo.ts` covers the requested read operations.
-- Tests: `npm test` runs mocked tests; `npm run test:live` is opt-in.
+- Tests: `npm test` runs mocked tests; `npm run test:live` is opt-in and checks Ethereum, Base, and Polygon.
 - CI definition: `.github/ci-template.yml` builds and tests on Node 20 and Node 22. Rename it to `.github/workflows/ci.yml` in GitHub to activate Actions.
 
 ## License
